@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M&amp;A seminar activities</title>
+<style>
+/* VOICE: a plain seminar worksheet in the style of the lecture slides: white, navy titles, ruled tables
+   IDEA: a printed problem sheet that can check your answers
+   PICTURE: live calculators for each bid, with a split bar and a value chart
+   COLOUR and TYPE: navy ink on white, carmine only for wrong answers; Calibri-like sans, Cambria Math for equations
+   LAYOUT: one column, activity by activity, equations as centred numbered display lines */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151d);--ink:light-dark(#222222,#e6e8ec);--navy:light-dark(#1f3864,#9db7e5);--mute:light-dark(#5f6670,#a3a9b3);--rule:light-dark(#1f3864,#9db7e5);--hair:light-dark(#d0d4db,#323a47);--panel:light-dark(#f4f6f9,#1a2030);--bad:light-dark(#a23b2c,#f08a7b);--good:light-dark(#1f3864,#9db7e5);--b2:light-dark(#8e9aaf,#5d6b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Calibri,Carlito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1040px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--navy);margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;color:var(--navy);margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;color:var(--navy);margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.sub{color:var(--mute)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;border-bottom:1.5px solid var(--rule);margin-top:16px}
+nav.tabs button{border:1px solid var(--hair);color:var(--navy);background:var(--bg)}
+nav.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+section{padding-top:22px}section[hidden]{display:none}
+.eqbox{border:1px solid var(--hair);padding:6px 16px;margin:12px 0 18px}.eqbox h3{margin-top:10px}
+.qi{padding:16px 0;border-bottom:.5px solid var(--hair)}.qi p.qt{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:8px}.opt{text-align:left;font-weight:400;border:1px solid var(--b2);color:var(--ink);padding:10px 14px;min-height:44px;line-height:1.35}
+.opt:disabled{cursor:default}.opt.right{border:2px solid var(--good);font-weight:700}.opt.wrong{border:2px solid var(--bad);color:var(--bad)}
+.qe{margin:10px 0 0;font-size:15.5px}.qe b.ok{color:var(--good)}.qe b.no{color:var(--bad)}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0}.score span{font-size:20px;font-weight:700;color:var(--navy)}
+.task{font-size:17px}
+.facts{background:var(--panel);padding:14px 16px;margin:12px 0 16px}
+.facts p:last-child{margin:0}
+.src{font-size:13.5px;color:var(--mute);font-style:italic}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:14px 0;padding:6px 0}
+.eq .m{text-align:center}
+.eq math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.45em}
+.eq .n{font-size:17px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15.5px}
+th{color:var(--navy);text-align:left;border-top:1.5px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 8px}
+td{border-bottom:.5px solid var(--hair);padding:6px 8px;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--rule)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--hair)}
+.q label{font-size:16px}
+input[type=text]{font-size:16px;font-family:inherit;padding:10px;border:1px solid var(--b2);background:var(--bg);color:var(--ink);width:100%;min-height:44px;border-radius:3px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.fb{grid-column:1/-1;font-size:15px;min-height:0}
+.fb.ok{color:var(--good);font-weight:600}.fb.no{color:var(--bad);font-weight:600}
+button{font-size:15px;font-weight:600;line-height:1.2;font-family:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer;border-radius:3px}
+button.main{background:var(--navy);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.sol{display:none;background:var(--panel);padding:14px 18px;margin:8px 0 6px}
+.sol.on{display:block}
+.sol p{margin:0 0 8px}
+.tool{border:1px solid var(--hair);padding:16px;margin:16px 0}
+.tool h3{margin-top:0}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0 14px}
+input[type=range]{width:100%;accent-color:var(--navy);min-height:44px}
+.big{font-size:22px;font-weight:700;color:var(--navy);white-space:nowrap}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;margin:6px 0 12px}
+.outs div span{display:block;font-size:13.5px;color:var(--mute)}
+.outs div b{font-size:20px;white-space:nowrap}
+.bar{display:flex;height:34px;border:1px solid var(--hair);margin:6px 0 4px}
+.bar i{display:block;height:100%;transition:width .2s}
+.bar .t{background:var(--b2)}.bar .a{background:var(--navy)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.key b{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.stmt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:.5px solid var(--hair);align-items:start}
+.stmt input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--navy)}
+.stmt .fb{grid-column:2}
+.sort{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:6px 14px;padding:10px 0;border-bottom:.5px solid var(--hair);align-items:center}
+.sort .fb{grid-column:1/-1}
+select{font-size:16px;font-family:inherit;min-height:44px;padding:0 8px;border:1px solid var(--b2);background:var(--bg);color:var(--ink);border-radius:3px;width:100%}
+textarea{width:100%;min-height:130px;font-size:16px;line-height:1.5;font-family:inherit;padding:10px;border:1px solid var(--b2);background:var(--bg);color:var(--ink);border-radius:3px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.toggle{display:flex;align-items:center;gap:10px;margin:4px 0 10px;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--navy)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr) 120px}.q button{grid-column:1/-1}.sort{grid-template-columns:minmax(0,1fr)}.slider{grid-template-columns:minmax(0,1fr)}.eq math{font-size:1.2em}table{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+<p class="sub">FIN7F2 Corporate Finance &middot; Lecture 11 seminar</p>
+<h1>Mergers and acquisitions: seminar activities</h1>
+<p>Start with the quiz, then work through the five activities. Each is a fictional mini case that practises the ideas behind one seminar question. Work in pairs. Answer first and press <b>Check</b>; the solution button appears once you have checked an answer. Equation and slide numbers match the Lecture 11 slides.</p>
+<nav class="tabs" role="tablist" aria-label="Seminar tabs">
+<button role="tab" data-tab="quiz" aria-selected="true">Quiz</button><button role="tab" data-tab="a1">1. A cash bid</button><button role="tab" data-tab="a2">2. Paying in shares</button><button role="tab" data-tab="a3">3. Brenmoor's share price fall</button><button role="tab" data-tab="a4">4. Match or walk away?</button><button role="tab" data-tab="a5">5. Valuing a CVR</button>
+</nav>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" role="tabpanel">
+<h2>Quiz: ten questions on Lecture 11</h2>
+<p>Choose one answer for each question. Your choice locks, and the explanation tells you which slide to revisit. The companies in questions 4, 5 and 8 are fictional.</p>
+<div class="eqbox">
+<h3>Equations you will need</h3>
+<div class="eq"><div class="m"><math display="block"><msub><mi>G</mi><mi>T</mi></msub><mo>=</mo><msub><mi>P</mi><mi>T</mi></msub><mo>&minus;</mo><msub><mi>V</mi><mi>T</mi></msub></math></div><div class="n">(11.1)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>G</mi><mi>A</mi></msub><mo>=</mo><mi>S</mi><mo>&minus;</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mi>T</mi></msub><mo>&minus;</mo><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false">)</mo></math></div><div class="n">(11.2)</div></div>
+<div class="eq"><div class="m"><math display="block"><mi>&alpha;</mi><mo>=</mo><mfrac><msub><mi>N</mi><mtext>new</mtext></msub><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>+</mo><msub><mi>N</mi><mtext>new</mtext></msub></mrow></mfrac></math></div><div class="n">(11.4)</div></div>
+<div class="eq"><div class="m"><math display="block"><mtext>Cost</mtext><mo>=</mo><mi>&alpha;</mi><msub><mi>V</mi><mrow><mi>A</mi><mi>T</mi></mrow></msub><mo>&minus;</mo><msub><mi>V</mi><mi>T</mi></msub></math></div><div class="n">(11.5)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>V</mi><mi>T</mi></msub><mo>=</mo><mfrac><mrow><mtext>EBIT</mtext><mo stretchy="false">(</mo><mn>1</mn><mo>&minus;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mi>r</mi></mfrac></math></div><div class="n">(11.7)</div></div>
+</div>
+<div id="qz"></div>
+<div class="score"><span id="qscore">Score: 0 of 10</span><button id="qreset">Start again</button></div>
+</section>
+
+<!-- ============ ACTIVITY 1 ============ -->
+<section id="a1" role="tabpanel" hidden>
+<h2>Activity 1. Halden Logistics makes a cash bid for Merrow Freight</h2>
+<div class="facts">
+<p>Halden Logistics plc has <b>12m shares at £30</b>. Merrow Freight Ltd has <b>2m shares</b> that traded at <b>£14</b> before the bid. Combining the two delivery networks would save <b>£1.8m a year after tax, forever</b>, and the right discount rate is <b>9%</b>. Halden offers <b>£18 a share in cash</b> for all of Merrow.</p>
+<p class="src">Fictional case.</p>
+</div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>G</mi><mi>T</mi></msub><mo>=</mo><msub><mi>P</mi><mi>T</mi></msub><mo>&minus;</mo><msub><mi>V</mi><mi>T</mi></msub></math></div><div class="n">(11.1)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>G</mi><mi>A</mi></msub><mo>=</mo><mi>S</mi><mo>&minus;</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mi>T</mi></msub><mo>&minus;</mo><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false">)</mo></math></div><div class="n">(11.2)</div></div>
+<div class="eq"><div class="m"><math display="block"><msubsup><mi>V</mi><mi>A</mi><mo>*</mo></msubsup><mo>=</mo><msub><mi>V</mi><mi>A</mi></msub><mo>+</mo><msub><mi>V</mi><mi>T</mi></msub><mo>+</mo><mi>S</mi><mo>&minus;</mo><mi>C</mi></math></div><div class="n">(11.3)</div></div>
+<div id="q1"></div>
+<div class="btns"><button class="main" data-check="q1">Check answers</button><button class="solbtn" data-sol="s1" hidden>Show solution</button></div>
+<div class="sol" id="s1">
+<p>(a) The synergy is a no-growth perpetuity: S = £1.8m &divide; 0.09 = <b>£20m</b>.</p>
+<p>(b) V<sub>T</sub> = 2m &times; £14 = £28m and P<sub>T</sub> = 2m &times; £18 = £36m. From (11.1): £36m &minus; £28m = <b>£8m</b>.</p>
+<p>(c) From (11.2): £20m &minus; £8m = <b>£12m</b>. Merrow's shareholders take 40% of the synergy.</p>
+<p>(d) V<sub>A</sub> = 12m &times; £30 = £360m. From (11.3): £360m + £28m + £20m &minus; £36m = £372m, or <b>£31.00</b> per Halden share.</p>
+<p>(e) Halden gains nothing when the premium equals the synergy: P<sub>T</sub> = £28m + £20m = £48m, or <b>£24</b> per Merrow share.</p>
+</div>
+<div class="tool">
+<h3>Explore: how the offer price splits the synergy</h3>
+<div class="slider"><label for="p1">Offer per Merrow share</label><input type="range" id="p1" min="14" max="24" step="0.25" value="18"><span class="big" id="p1v">£18.00</span></div>
+<div class="bar" aria-hidden="true"><i class="t" id="b1t"></i><i class="a" id="b1a"></i></div>
+<div class="key"><span><b style="background:var(--b2)"></b>Target shareholders' gain</span><span><b style="background:var(--navy)"></b>Acquirer shareholders' gain</span></div>
+<div class="outs" id="o1"></div>
+</div>
+</section>
+
+<!-- ============ ACTIVITY 2 ============ -->
+<section id="a2" role="tabpanel" hidden>
+<h2>Activity 2. Halden pays in shares instead</h2>
+<div class="facts">
+<p>Same deal as Activity 1, but Halden now pays the <b>£36m headline price in its own shares</b>, valued at its pre-deal price of <b>£30</b>. The combined firm is worth V<sub>AT</sub> = £360m + £28m + £20m = <b>£408m</b>.</p>
+<p class="src">Fictional case.</p>
+</div>
+<div class="eq"><div class="m"><math display="block"><mi>&alpha;</mi><mo>=</mo><mfrac><msub><mi>N</mi><mtext>new</mtext></msub><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>+</mo><msub><mi>N</mi><mtext>new</mtext></msub></mrow></mfrac></math></div><div class="n">(11.4)</div></div>
+<div class="eq"><div class="m"><math display="block"><mtext>Cost</mtext><mo>=</mo><mi>&alpha;</mi><msub><mi>V</mi><mrow><mi>A</mi><mi>T</mi></mrow></msub><mo>&minus;</mo><msub><mi>V</mi><mi>T</mi></msub></math></div><div class="n">(11.5)</div></div>
+<p class="sub">In (11.5), the true cost is measured as the premium over V<sub>T</sub>; the value handed over is &alpha;V<sub>AT</sub>.</p>
+<div id="q2"></div>
+<div class="btns"><button class="main" data-check="q2">Check answers</button><button class="solbtn" data-sol="s2" hidden>Show solution</button></div>
+<div class="sol" id="s2">
+<p>(a) N<sub>new</sub> = £36m &divide; £30 = <b>1.2m</b> shares.</p>
+<p>(b) From (11.4): &alpha; = 1.2 &divide; 13.2 = <b>9.09%</b>.</p>
+<p>(c) Value handed over: 9.09% &times; £408m = <b>£37.09m</b>. From (11.5) the true cost is £37.09m &minus; £28m = £9.09m, against £8m in cash: Merrow's shareholders share in the synergy.</p>
+<p>(d) For a true value of £36m: &alpha; = 36 &divide; 408 = 8.824%, so N<sub>new</sub> = 0.08824 &times; 12 &divide; (1 &minus; 0.08824) = <b>1.1613m</b> shares.</p>
+<p>(e) Exchange ratio: 1.1613m &divide; 2m = <b>0.5806</b> Halden shares per Merrow share.</p>
+<p>Check: Halden's price after the deal is £408m &divide; 13.1613m = £31.00, the same as in the cash deal, and 1.1613m &times; £31.00 = £36.0m.</p>
+</div>
+<div class="tool">
+<h3>Explore: how many shares should Halden issue?</h3>
+<div class="slider"><label for="p2">New Halden shares (millions)</label><input type="range" id="p2" min="0.80" max="1.60" step="0.005" value="1.20"><span class="big" id="p2v">1.200m</span></div>
+<div class="outs" id="o2"></div>
+</div>
+</section>
+
+<!-- ============ ACTIVITY 3 ============ -->
+<section id="a3" role="tabpanel" hidden>
+<h2>Activity 3. Why did Brenmoor's shares fall?</h2>
+<div class="facts">
+<p>Brenmoor Brands plc (<b>200m shares at £50</b>) agrees to buy Lyle Health plc (<b>300m shares at £14</b>) for <b>£4 in cash plus 0.30 Brenmoor shares</b> per Lyle share. Lyle makes skin-care products and faces lawsuits claiming that one of its creams caused harm. Brenmoor expects cost savings of £150m a year. On the day of the announcement, <b>Brenmoor's shares fall 12%</b> and <b>Lyle's close at £16.80</b>.</p>
+<p class="src">Fictional case.</p>
+</div>
+<p class="task">Part A. Work out what the market did on the day.</p>
+<div id="q3"></div>
+<div class="btns"><button class="main" data-check="q3">Check answers</button><button class="solbtn" data-sol="s3" hidden>Show solution</button></div>
+<div class="sol" id="s3">
+<p>(a) Offer at signing: £4 + 0.30 &times; £50 = <b>£19.00</b> per Lyle share.</p>
+<p>(b) Premium: £19.00 &divide; £14.00 &minus; 1 = <b>35.7%</b>.</p>
+<p>(c) New shares: 300m &times; 0.30 = 90m. From (11.4): &alpha; = 90 &divide; 290 = <b>31.0%</b>.</p>
+<p>(d) Brenmoor falls 12% to £44: 200m &times; £6 = <b>£1,200m</b> lost.</p>
+<p>(e) Lyle gains 300m &times; (£16.80 &minus; £14.00) = <b>£840m</b>.</p>
+<p>(f) Net change: £840m &minus; £1,200m = <b>&minus;£360m</b>. The market expects the combination to be worth less than the two firms apart. After the fall the offer is worth £4 + 0.30 &times; £44 = £17.20, and Lyle trades £0.40 below it because the deal may not close.</p>
+</div>
+<p class="task">Part B. Tick every explanation that is consistent with your numbers and the evidence from the lecture. Then check.</p>
+<div id="q3s"></div>
+<div class="btns"><button class="main" data-check="q3s">Check answers</button></div>
+<h3>Write it up</h3>
+<p>In about 150 words, explain why Brenmoor's shares fell. Use your answer to (f) and three of the explanations you ticked, and cite the evidence by author and year.</p>
+<textarea id="t3" aria-label="Your explanation of why Brenmoor's shares fell"></textarea>
+</section>
+
+<!-- ============ ACTIVITY 4 ============ -->
+<section id="a4" role="tabpanel" hidden>
+<h2>Activity 4. Should Corvane match the rival bid?</h2>
+<div class="facts">
+<p>Corvane Media plc agrees to buy Stellar Studios plc (<b>100m shares, £20 before any bid</b>) for <b>£27 a share in cash</b>. Corvane's board estimates the synergies at <b>£900m</b>. A rival, Pendle Group, then makes a hostile offer of <b>£31.50</b>, and Stellar's board declares it superior. Corvane has five days to match. If it walks away, Stellar must pay Corvane a <b>termination fee of 3% of the original deal value</b>.</p>
+<p class="src">Fictional case.</p>
+</div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>G</mi><mi>A</mi></msub><mo>=</mo><mi>S</mi><mo>&minus;</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mi>T</mi></msub><mo>&minus;</mo><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false">)</mo></math></div><div class="n">(11.2)</div></div>
+<p class="task">Part A. Put numbers on the choice.</p>
+<div id="q4"></div>
+<div class="btns"><button class="main" data-check="q4">Check answers</button><button class="solbtn" data-sol="s4" hidden>Show solution</button></div>
+<div class="sol" id="s4">
+<p>(a) At £27, the premium is (£27 &minus; £20) &times; 100m = £700m. From (11.2): £900m &minus; £700m = <b>£200m</b>.</p>
+<p>(b) Corvane gains nothing when the premium equals the synergy: (£2,000m + £900m) &divide; 100m = <b>£29.00</b> a share.</p>
+<p>(c) Matching at £31.50: premium £1,150m, so G<sub>A</sub> = £900m &minus; £1,150m = <b>&minus;£250m</b>.</p>
+<p>(d) Termination fee: 3% &times; £27 &times; 100m = <b>£81m</b>.</p>
+<p><b>Answer outline.</b> Matching hands Stellar's shareholders more than the whole synergy, so it loses £250m on Corvane's own estimate; walking away brings in £81m. Corvane should match only if it believes the synergies exceed £1,150m, and winners of close contests tend to underperform losers (Malmendier, Moretti and Peters 2018). Against that, Stellar's studio is scarce and Pendle becomes a stronger rival.</p>
+</div>
+<p class="task">Part B. For each piece of evidence, decide which side of the argument it supports.</p>
+<div id="q4s"></div>
+<div class="btns"><button class="main" data-check="q4s">Check answers</button></div>
+</section>
+
+<!-- ============ ACTIVITY 5 ============ -->
+<section id="a5" role="tabpanel" hidden>
+<h2>Activity 5. Quillon Therapeutics: which final bid is worth more?</h2>
+<div class="facts">
+<p>Quillon Therapeutics has a weight-loss drug in late-stage trials and receives two final bids. Both offers include a contingent value right (CVR) that pays only if the same trial and approval milestones are met. Arden pays at closing; Brixton's bid needs a competition review that could take a year.</p>
+<p class="src">Fictional case.</p>
+</div>
+<table>
+<thead><tr><th>Final offer</th><th class="r">Cash per share</th><th class="r">CVR up to</th><th class="r">Maximum</th></tr></thead>
+<tbody>
+<tr><td>Arden Pharma</td><td class="r">£48.00</td><td class="r">£12.00</td><td class="r">£60.00</td></tr>
+<tr><td>Brixton Bio</td><td class="r">£44.00</td><td class="r">£17.00</td><td class="r">£61.00</td></tr>
+</tbody>
+</table>
+<p>Let p be the probability that the milestones are met. Ignoring timing:</p>
+<div class="eq"><div class="m"><math display="block"><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo stretchy="false">]</mo><mo>=</mo><mtext>Cash</mtext><mo>+</mo><mi>p</mi><mo>&times;</mo><msub><mtext>CVR</mtext><mtext>max</mtext></msub></math></div><div class="n">(11.9)</div></div>
+<p>If the CVR is paid in n years and discounted at rate r:</p>
+<div class="eq"><div class="m"><math display="block"><mi>E</mi><mo stretchy="false">[</mo><mi>V</mi><mo stretchy="false">]</mo><mo>=</mo><mtext>Cash</mtext><mo>+</mo><mfrac><mrow><mi>p</mi><mo>&times;</mo><msub><mtext>CVR</mtext><mtext>max</mtext></msub></mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>n</mi></msup></mfrac></math></div><div class="n">(11.10)</div></div>
+<div id="q5"></div>
+<div class="btns"><button class="main" data-check="q5">Check answers</button><button class="solbtn" data-sol="s5" hidden>Show solution</button></div>
+<div class="sol" id="s5">
+<p>(a) From (11.9) at p = 0.5: Arden £48.00 + 0.5 &times; £12.00 = <b>£54.00</b>.</p>
+<p>(b) Brixton £44.00 + 0.5 &times; £17.00 = <b>£52.50</b>.</p>
+<p>(c) Equal values need 48 + 12p = 44 + 17p, so p = 4 &divide; 5 = <b>0.80</b>. Above 0.8, Brixton's bigger CVR makes its offer worth more if timing is ignored: at p = 0.9, Brixton £59.30 against Arden £58.80.</p>
+<p>(d) From (11.10) with p = 0.9, r = 10%, n = 3: the discount factor is 1 &divide; 1.1<sup>3</sup> = 0.7513. Arden £48.00 + 0.9 &times; £12.00 &times; 0.7513 = <b>£56.11</b>.</p>
+<p>(e) Brixton £44.00 + 0.9 &times; £17.00 &times; 0.7513 = <b>£55.50</b>.</p>
+<p>Once the CVR is discounted, the break-even probability becomes 4 &divide; (5 &times; 0.7513) = 1.065. A probability cannot exceed 1, so Arden's offer is worth more whatever the chance of success. Brixton's competition review adds a further risk that its deal does not close.</p>
+</div>
+<div class="tool">
+<h3>Explore: expected value per Quillon share</h3>
+<div class="slider"><label for="p5">Probability p</label><input type="range" id="p5" min="0" max="1" step="0.01" value="0.5"><span class="big" id="p5v">0.50</span></div>
+<label class="toggle"><input type="checkbox" id="d5"> Discount the CVR: paid in 3 years at 10%</label>
+<div class="outs" id="o5"></div>
+<div class="fig"><svg id="c5" role="img" aria-label="Expected value of each final offer against the probability that milestones are met"></svg></div>
+</div>
+<h3>Discussion</h3>
+<p>Quillon's board thinks p is about 0.9. Which bid should it accept? Use (11.9), (11.10) and the risk that Brixton's deal does not close.</p>
+</section>
+
+<footer><p>FIN7F2 Corporate Finance, Lecture 11. All companies in the activities are fictional; all calculations follow the lecture's equations.</p></footer>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const f2 = (x) => x.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (s) => { const v = parseFloat(String(s).replace(/[$£,%m\s]/gi, "")); return isNaN(v) ? null : v; };
+
+// numeric questions: [id, label, answer, tolerance, hint]
+const NQ = {
+  q1: [["1a", "(a) Value of the synergies S (£m)", 20, 0.01, "A no-growth perpetuity: annual saving divided by the discount rate."],
+       ["1b", "(b) Premium paid to Merrow's shareholders (£m)", 8, 0.01, "Use (11.1): price paid minus Merrow's pre-bid value."],
+       ["1c", "(c) Halden's gain (£m)", 12, 0.01, "Use (11.2): synergy minus premium."],
+       ["1d", "(d) Halden's share price after the merger (£)", 31, 0.01, "Use (11.3) with C = cash paid, then divide by 12m shares."],
+       ["1e", "(e) Offer per Merrow share at which Halden's gain is zero (£)", 24, 0.01, "Halden gains nothing when the premium equals the synergy."]],
+  q2: [["2a", "(a) New Halden shares issued (millions)", 1.2, 0.001, "Headline price divided by Halden's share price."],
+       ["2b", "(b) Fraction &alpha; owned by Merrow's shareholders (%)", 9.091, 0.02, "Use (11.4) with N_A = 12m."],
+       ["2c", "(c) Value handed to Merrow's shareholders (£m)", 37.091, 0.02, "Multiply &alpha; by V_AT = £408m."],
+       ["2d", "(d) Shares Halden should issue for a true value of £36m (millions)", 1.1613, 0.0015, "Set &alpha; = 36/408 and solve (11.4) for N_new."],
+       ["2e", "(e) Exchange ratio: Halden shares per Merrow share", 0.5806, 0.001, "Divide your answer to (d) by Merrow's 2m shares."]],
+  q3: [["3a", "(a) Value of the offer per Lyle share at signing (£)", 19, 0.01, "Cash plus 0.30 times Brenmoor's pre-deal price."],
+       ["3b", "(b) Premium over Lyle's pre-bid price (%)", 35.714, 0.06, "Offer value divided by £14, minus 1."],
+       ["3c", "(c) Share of the combined firm owned by Lyle's shareholders (%)", 31.034, 0.06, "New shares = 300m &times; 0.30; then use (11.4) with N_A = 200m."],
+       ["3d", "(d) Brenmoor's loss in market value on the day (£m)", 1200, 1, "200m shares times the fall in price."],
+       ["3e", "(e) Lyle's gain in market value on the day (£m)", 840, 1, "300m shares times the rise in price."],
+       ["3f", "(f) Net change in the two firms' combined value (£m)", -360, 1, "Add the two changes. Enter a fall as a negative number."]],
+  q4: [["4a", "(a) Corvane's gain at £27 a share (£m)", 200, 0.5, "Use (11.2): premium = (£27 &minus; £20) &times; 100m."],
+       ["4b", "(b) Highest price per share at which Corvane still breaks even (£)", 29, 0.01, "Stand-alone value plus synergy, divided by 100m shares."],
+       ["4c", "(c) Corvane's gain if it matches at £31.50 (£m)", -250, 0.5, "Use (11.2). Enter a loss as a negative number."],
+       ["4d", "(d) Termination fee Corvane receives if it walks away (£m)", 81, 0.5, "3% of the original deal value, £27 &times; 100m."]],
+  q5: [["5a", "(a) Arden's expected value at p = 0.5, from (11.9) (£)", 54, 0.01, "Cash plus p times the maximum CVR."],
+       ["5b", "(b) Brixton's expected value at p = 0.5 (£)", 52.5, 0.01, "Cash plus p times the maximum CVR."],
+       ["5c", "(c) Probability p at which the two offers are worth the same", 0.8, 0.005, "Set the two versions of (11.9) equal and solve for p."],
+       ["5d", "(d) Arden's value with p = 0.9, CVR paid in 3 years at 10%, from (11.10) (£)", 56.114, 0.01, "Discount factor 1/1.1^3."],
+       ["5e", "(e) Brixton's value on the same basis (£)", 55.495, 0.01, "Same discount factor."]],
+};
+for (const k in NQ) {
+  $(k).innerHTML = NQ[k].map(([id, l]) => `<div class="q"><label for="i${id}">${l}</label><input type="text" inputmode="decimal" id="i${id}" autocomplete="off"><button data-one="${k}|${id}">Check</button><div class="fb" id="f${id}" aria-live="polite"></div></div>`).join("");
+}
+function checkOne(k, id) {
+  const q = NQ[k].find((x) => x[0] === id), v = num($("i" + id).value), fb = $("f" + id);
+  if (v === null) { fb.className = "fb"; fb.textContent = "Enter a number."; return; }
+  const ok = Math.abs(v - q[2]) <= q[3];
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok ? "Correct." : "Not yet. " + q[4];
+}
+
+// statements for activity 3: [text, consistent?, explanation]
+const S3 = [
+  ["Brenmoor offered a 36% premium, so much of the expected synergy went to Lyle's shareholders", true, "Consistent: premiums transfer value to targets, and acquirers often overpay (Roll 1986). Lyle rose while Brenmoor fell."],
+  ["Paying mostly in shares can signal that Brenmoor's managers think its shares are overvalued", true, "Consistent: stock offers carry negative information about the acquirer (Myers and Majluf 1984; Travlos 1987)."],
+  ["Brenmoor's shareholders take on Lyle's litigation risk over the skin cream", true, "Consistent: the market prices the expected cost of the lawsuits into the combined firm."],
+  ["The deal is large relative to the acquirer: Lyle's shareholders will own 31% of the combined firm", true, "Consistent: losses to acquirers are concentrated in very large deals (Moeller, Schlingemann and Stulz 2005)."],
+  ["The deal would dilute Brenmoor's EPS, and EPS dilution always destroys value", false, "Not consistent: EPS accretion or dilution is arithmetic, not value creation (seven sins, part 3)."],
+  ["Lyle's shares rose, so Brenmoor's shares had to fall by the same amount", false, "Not consistent: Brenmoor lost £1,200m while Lyle gained £840m. The two moves are not mechanically linked."],
+  ["The fall proves the deal will fail in the long run", false, "Not consistent: announcement returns predict long-run outcomes poorly (Malmendier, Moretti and Peters 2018)."],
+];
+$("q3s").innerHTML = S3.map((s, i) => `<div class="stmt"><input type="checkbox" id="c3${i}"><label for="c3${i}">${s[0]}</label><div class="fb" id="f3${i}" aria-live="polite"></div></div>`).join("");
+
+// sorting for activity 4: [text, side]
+const W = "Supports walking away", M = "Supports matching the bid";
+const S4 = [
+  ["Winners of close bidding contests underperform losers by 24% over three years (Malmendier, Moretti and Peters 2018)", W],
+  ["At £31.50 the premium is larger than Corvane's own estimate of the synergies", W],
+  ["Corvane receives an £81m termination fee if it walks away", W],
+  ["Corvane's shares rise 6% when it hints that it will not raise its offer", W],
+  ["Stellar's film library is scarce and would strengthen Corvane against rival streaming services", M],
+  ["If Pendle wins, Corvane faces a larger and better-funded rival", M],
+  ["Announcement returns often fail to predict long-run outcomes, so the market's reaction is weak evidence", M],
+];
+$("q4s").innerHTML = S4.map((s, i) => `<div class="sort"><label for="s4${i}">${s[0]}</label><select id="s4${i}"><option value="">Choose a side</option><option>${W}</option><option>${M}</option></select><div class="fb" id="f4${i}" aria-live="polite"></div></div>`).join("");
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.one) { const [k, id] = b.dataset.one.split("|"); checkOne(k, id); if ($("i" + id).value.trim()) revealSol(k); }
+  if (b.dataset.sol) { const s = $(b.dataset.sol), on = s.classList.toggle("on"); b.textContent = on ? "Hide solution" : "Show solution"; }
+  const k = b.dataset.check;
+  if (k && NQ[k] && NQ[k].some((q) => $("i" + q[0]).value.trim())) revealSol(k);
+  if (b.dataset.q !== undefined) answerQuiz(+b.dataset.q, +b.dataset.o);
+  if (k && NQ[k]) NQ[k].forEach((q) => { if ($("i" + q[0]).value.trim()) checkOne(k, q[0]); else { $("f" + q[0]).className = "fb"; $("f" + q[0]).textContent = ""; } });
+  if (k === "q3s") S3.forEach((s, i) => { const t = $("c3" + i).checked, ok = t === s[1], fb = $("f3" + i);
+    fb.className = "fb " + (ok ? "ok" : "no"); fb.textContent = (ok ? "Right call. " : "Think again. ") + s[2]; });
+  if (k === "q4s") S4.forEach((s, i) => { const v = $("s4" + i).value, fb = $("f4" + i);
+    if (!v) { fb.className = "fb"; fb.textContent = ""; return; }
+    const ok = v === s[1]; fb.className = "fb " + (ok ? "ok" : "no"); fb.textContent = ok ? "Correct." : "Not quite: this " + s[1].toLowerCase() + "."; });
+});
+
+
+// ---------- quiz ----------
+const QZ = [
+  {q: "A food retailer buys the company that supplies most of its packaging. What type of merger is this?",
+   o: ["Horizontal", "Vertical", "Conglomerate", "Consolidation"], a: 1,
+   e: "The firms are at different stages of the same supply chain, supplier and customer. Revisit slide 10."},
+  {q: "Which motive is least likely to create value for the acquirer's shareholders?",
+   o: ["Cost savings from combining two production networks", "Replacing a target's poor management", "Diversifying into an unrelated industry to reduce risk", "Buying a target the market has underpriced"], a: 2,
+   e: "Shareholders can diversify more cheaply themselves, and diversified firms are valued about 13% to 15% below the sum of their parts (Berger and Ofek 1995). Revisit slide 13."},
+  {q: "How do acquirers' share prices react, on average, to stock-financed bids compared with cash bids?",
+   o: ["More negatively for stock bids", "More negatively for cash bids", "No difference", "Positively for both"], a: 0,
+   e: "Paying with shares can signal that the acquirer thinks its shares are overvalued; bidder returns are significantly negative in stock offers and close to zero in cash offers (Travlos 1987). Revisit slide 16."},
+  {q: "Harwell plc offers £12.60 a share in cash for all 5 million shares of Torridge Ltd, which traded at £9.00 before the bid. Synergies are worth £24m. Using (11.1) and (11.2), what is Harwell's gain?",
+   o: ["£6m", "£18m", "£24m", "£42m"], a: 0,
+   e: "Premium = (£12.60 − £9.00) × 5m = £18m. Harwell's gain = £24m − £18m = £6m. Revisit slides 23 to 26."},
+  {q: "Ashcombe plc (40m shares at £5, V<sub>A</sub> = £200m) buys Pellow Ltd (V<sub>T</sub> = £45m) by issuing 9m new shares. Synergies are £24m. What value do Pellow's shareholders receive?",
+   o: ["£45.0m", "£49.4m", "£58.5m", "£24.0m"], a: 1,
+   e: "From (11.4), α = 9 ÷ 49 = 18.37%. The combined firm is worth £200m + £45m + £24m = £269m, so they receive 18.37% × £269m = £49.4m. The £45m headline price ignores their share of the synergy. Revisit slides 27 and 28."},
+  {q: "What does the evidence say about target termination (break-up) fees?",
+   o: ["They always harm target shareholders", "Deals with them have higher completion rates and higher premiums", "They are banned in the US", "They are paid by the acquirer when a deal fails"], a: 1,
+   e: "Officer (2003) finds higher completion rates and higher premiums. A fee paid by the acquirer is a reverse termination fee. Revisit slide 17."},
+  {q: "Under the UK Takeover Code, which action can a target board NOT take without shareholder approval once a bid is imminent?",
+   o: ["Recommend a rival offer", "Publish its own valuation of the company", "Adopt a poison pill", "Reject the bid as too low"], a: 2,
+   e: "Rule 21 bans frustrating action without shareholder approval, so UK boards cannot use poison pills; they defend on price. Revisit slide 19."},
+  {q: "A target earns after-tax operating income of £8m a year forever, with no growth, and its cost of equity is 16%. The acquirer's cost of equity is 8%. Using (11.7), what is the target worth?",
+   o: ["£50m", "£100m", "£64m", "£128m"], a: 0,
+   e: "£8m ÷ 0.16 = £50m. Discounting at the acquirer's 8% gives £100m: that is risk transference, the first of the seven sins. Revisit slide 31."},
+  {q: "An acquirer borrows to pay cash for a target at its market value, with no synergy and no premium. Its EPS rises by 11%. What follows?",
+   o: ["The deal creates value", "The share price must rise by 11%", "Value is unchanged; the P/E falls because the shares now carry more debt risk", "The target was overvalued"], a: 2,
+   e: "EPS rises because the target earns more on its price than the after-tax cost of the debt. Total value is unchanged, so the P/E falls. Revisit slide 33."},
+  {q: "In close bidding contests, how do winners perform over the following three years compared with losers in the US?",
+   o: ["They outperform by 24%", "They perform the same", "They underperform by 24%", "They underperform by 2.4%"], a: 2,
+   e: "Malmendier, Moretti and Peters (2018) find that winners underperform losers by 24%. Netflix's shares rose when it walked away from Warner Bros. Discovery. Revisit slide 38."},
+];
+let qDone = 0, qRight = 0;
+function renderQuiz() {
+  qDone = 0; qRight = 0;
+  $("qz").innerHTML = QZ.map((x, i) => `<div class="qi" id="qq${i}"><p class="qt">${i + 1}. ${x.q}</p><div class="opts">${x.o.map((o, j) => `<button class="opt" data-q="${i}" data-o="${j}">${String.fromCharCode(65 + j)}. ${o}</button>`).join("")}</div><div class="qe" id="qe${i}" aria-live="polite"></div></div>`).join("");
+  $("qscore").textContent = "Score: 0 of " + QZ.length;
+}
+function answerQuiz(i, j) {
+  const x = QZ[i], box = $("qq" + i);
+  box.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === x.a) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); });
+  const ok = j === x.a; qDone++; if (ok) qRight++;
+  $("qe" + i).innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Correct." : "Not quite. The answer is " + String.fromCharCode(65 + x.a) + "."}</b> ${x.e}`;
+  $("qscore").textContent = `Score: ${qRight} of ${QZ.length}` + (qDone === QZ.length ? " (complete)" : "");
+}
+renderQuiz();
+$("qreset").addEventListener("click", renderQuiz);
+
+// ---------- tabs ----------
+const TABS = ["quiz", "a1", "a2", "a3", "a4", "a5"];
+function showTab(id, push) {
+  if (!TABS.includes(id)) id = "quiz";
+  TABS.forEach((t) => { $(t).hidden = t !== id; });
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+  if (push) { try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; } }
+  requestAnimationFrame(() => { fitEq(); draw(); });
+}
+document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab, true)));
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+const SOLFOR = { q1: "s1", q2: "s2", q3: "s3", q4: "s4", q5: "s5" };
+function revealSol(k) { const b = document.querySelector(`[data-sol="${SOLFOR[k]}"]`); if (b) b.hidden = false; }
+
+// Activity 1 explorer: V_A = 360, V_T = 28, S = 20, 2m target shares, 12m acquirer shares
+function a1() {
+  const P = +$("p1").value, prem = (P - 14) * 2, ga = 20 - prem;
+  $("p1v").textContent = "£" + f2(P);
+  $("b1t").style.width = (prem / 20 * 100) + "%"; $("b1a").style.width = (Math.max(ga, 0) / 20 * 100) + "%";
+  $("o1").innerHTML = [["Premium (11.1)", "£" + f2(prem) + "m"], ["Acquirer's gain (11.2)", "£" + f2(ga) + "m"], ["Target's share of synergy", f2(prem / 20 * 100) + "%"], ["Halden's price after the deal (11.3)", "£" + f2((408 - 2 * P) / 12)]]
+    .map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
+}
+// Activity 2 explorer: V_AT = 408, N_A = 12m
+function a2() {
+  const n = +$("p2").value, al = n / (12 + n), val = al * 408;
+  $("p2v").textContent = n.toFixed(3) + "m";
+  $("o2").innerHTML = [["&alpha; (11.4)", f2(al * 100) + "%"], ["Value to Merrow's holders", "£" + f2(val) + "m"], ["True cost, from (11.5)", "£" + f2(val - 28) + "m"], ["Acquirer's gain", "£" + f2(408 - val - 360) + "m"], ["Halden's price after the deal", "£" + f2(408 / (12 + n))]]
+    .map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
+}
+// Activity 5 explorer and chart
+const DF = 1 / Math.pow(1.1, 3);
+const ev = (c, cvr, p, d) => c + p * cvr * (d ? DF : 1);
+const AR = [48, 12], BX = [44, 17];
+function a5() {
+  const p = +$("p5").value, d = $("d5").checked;
+  $("p5v").textContent = p.toFixed(2);
+  const av = ev(AR[0], AR[1], p, d), bv = ev(BX[0], BX[1], p, d);
+  $("o5").innerHTML = [["Arden Pharma", "£" + f2(av)], ["Brixton Bio", "£" + f2(bv)], ["Arden minus Brixton", "£" + f2(av - bv)]]
+    .map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
+  draw();
+}
+const svg = $("c5");
+function draw() {
+  const Wd = svg.clientWidth, H = svg.clientHeight; if (!Wd || !H) return;
+  const p = +$("p5").value, d = $("d5").checked, small = Wd < 520;
+  const L = 48, R = small ? 16 : 130, T = 16, B = 44, y0 = 40, y1 = 65;
+  const X = (q) => L + q * (Wd - L - R), Y = (v) => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  const cs = getComputedStyle(document.documentElement);
+  const navy = cs.getPropertyValue("--navy").trim() || "#1f3864", bad = cs.getPropertyValue("--bad").trim() || "#a23b2c";
+  const ink = cs.getPropertyValue("--ink").trim() || "#222", hair = cs.getPropertyValue("--hair").trim() || "#ccc", mute = cs.getPropertyValue("--mute").trim() || "#666";
+  let g = "";
+  for (let v = y0; v <= y1; v += 5) g += `<line x1="${L}" x2="${Wd - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${hair}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="${mute}">£${v}</text>`;
+  for (let q = 0; q <= 1.001; q += small ? 0.5 : 0.2) g += `<text x="${X(q)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="${mute}">${q.toFixed(1)}</text>`;
+  g += `<text x="${(L + Wd - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="12.5" fill="${mute}">Probability p that the milestones are met</text>`;
+  const line = (o, col) => `<line x1="${X(0)}" y1="${Y(ev(o[0], o[1], 0, d))}" x2="${X(1)}" y2="${Y(ev(o[0], o[1], 1, d))}" stroke="${col}" stroke-width="2.5"/>`;
+  g += line(AR, navy) + line(BX, bad);
+  g += `<line x1="${X(p)}" x2="${X(p)}" y1="${T}" y2="${H - B}" stroke="${ink}" stroke-dasharray="4 4"/>`;
+  g += `<circle cx="${X(p)}" cy="${Y(ev(AR[0], AR[1], p, d))}" r="5" fill="${navy}"/><circle cx="${X(p)}" cy="${Y(ev(BX[0], BX[1], p, d))}" r="5" fill="${bad}"/>`;
+  if (!small) {
+    const ya = Y(ev(AR[0], AR[1], 1, d)), yb = Y(ev(BX[0], BX[1], 1, d)), up = ya < yb;
+    g += `<text x="${X(1) + 8}" y="${up ? ya - 6 : ya + 16}" font-size="13" fill="${navy}" font-weight="700">Arden</text>`;
+    g += `<text x="${X(1) + 8}" y="${up ? yb + 16 : yb - 6}" font-size="13" fill="${bad}" font-weight="700">Brixton</text>`;
+  } else {
+    g += `<text x="${L + 6}" y="${T + 12}" font-size="12" fill="${navy}" font-weight="700">Arden</text><text x="${L + 60}" y="${T + 12}" font-size="12" fill="${bad}" font-weight="700">Brixton</text>`;
+  }
+  svg.innerHTML = g;
+}
+const ro5 = new ResizeObserver(draw); ro5.observe(svg);
+
+// fit equations to their box without scrolling
+function fitEq() {
+  document.querySelectorAll(".eq .m").forEach((box) => {
+    const m = box.querySelector("math"); m.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(m).fontSize), guard = 0;
+    while (m.scrollWidth > box.clientWidth && fs > 11 && guard++ < 40) { fs -= 1; m.style.fontSize = fs + "px"; }
+  });
+}
+const roEq = new ResizeObserver(fitEq); roEq.observe(document.body);
+
+$("p1").addEventListener("input", a1); $("p2").addEventListener("input", a2);
+$("p5").addEventListener("input", a5); $("d5").addEventListener("change", a5);
+a1(); a2(); a5(); showTab(location.hash.slice(1), false);
+}
+</script>
+</body>
+</html>
