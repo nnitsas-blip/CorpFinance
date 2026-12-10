@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPO seminar activities</title>
+<style>
+/* VOICE: a plain seminar worksheet in the style of the lecture slides: white, navy titles, ruled tables
+   IDEA: a printed problem sheet that can check your answers
+   PICTURE: live calculators for each IPO case
+   COLOUR and TYPE: navy ink on white, carmine only for wrong answers; Calibri-like sans, Cambria Math for equations
+   LAYOUT: one column, activity by activity, equations as centred numbered display lines */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151d);--ink:light-dark(#222222,#e6e8ec);--navy:light-dark(#1f3864,#9db7e5);--mute:light-dark(#5f6670,#a3a9b3);--rule:light-dark(#1f3864,#9db7e5);--hair:light-dark(#d0d4db,#323a47);--panel:light-dark(#f4f6f9,#1a2030);--bad:light-dark(#a23b2c,#f08a7b);--good:light-dark(#1f3864,#9db7e5);--b2:light-dark(#8e9aaf,#5d6b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Calibri,Carlito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1040px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--navy);margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;color:var(--navy);margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;color:var(--navy);margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.sub{color:var(--mute)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;border-bottom:1.5px solid var(--rule);margin-top:16px}
+nav.tabs button{border:1px solid var(--hair);color:var(--navy);background:var(--bg)}
+nav.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+section{padding-top:22px}section[hidden]{display:none}
+.eqbox{border:1px solid var(--hair);padding:6px 16px;margin:12px 0 18px}.eqbox h3{margin-top:10px}
+.qi{padding:16px 0;border-bottom:.5px solid var(--hair)}.qi p.qt{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:8px}.opt{text-align:left;font-weight:400;border:1px solid var(--b2);color:var(--ink);padding:10px 14px;min-height:44px;line-height:1.35}
+.opt:disabled{cursor:default}.opt.right{border:2px solid var(--good);font-weight:700}.opt.wrong{border:2px solid var(--bad);color:var(--bad)}
+.qe{margin:10px 0 0;font-size:15.5px}.qe b.ok{color:var(--good)}.qe b.no{color:var(--bad)}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0}.score span{font-size:20px;font-weight:700;color:var(--navy)}
+.task{font-size:17px}
+.facts{background:var(--panel);padding:14px 16px;margin:12px 0 16px}
+.facts p:last-child{margin:0}
+.src{font-size:13.5px;color:var(--mute);font-style:italic}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:14px 0;padding:6px 0}
+.eq .m{text-align:center}
+.eq math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.45em}
+.eq .n{font-size:17px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15.5px}
+th{color:var(--navy);text-align:left;border-top:1.5px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 8px}
+td{border-bottom:.5px solid var(--hair);padding:6px 8px;vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--rule)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--hair)}
+.q label{font-size:16px}
+input[type=text]{font-size:16px;font-family:inherit;padding:10px;border:1px solid var(--b2);background:var(--bg);color:var(--ink);width:100%;min-height:44px;border-radius:3px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.fb{grid-column:1/-1;font-size:15px;min-height:0}
+.fb.ok{color:var(--good);font-weight:600}.fb.no{color:var(--bad);font-weight:600}
+button{font-size:15px;font-weight:600;line-height:1.2;font-family:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer;border-radius:3px}
+button.main{background:var(--navy);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.sol{display:none;background:var(--panel);padding:14px 18px;margin:8px 0 6px}
+.sol.on{display:block}
+.sol p{margin:0 0 8px}
+.tool{border:1px solid var(--hair);padding:16px;margin:16px 0}
+.tool h3{margin-top:0}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0 14px}
+input[type=range]{width:100%;accent-color:var(--navy);min-height:44px}
+.big{font-size:22px;font-weight:700;color:var(--navy);white-space:nowrap}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;margin:6px 0 12px}
+.outs div span{display:block;font-size:13.5px;color:var(--mute)}
+.outs div b{font-size:20px;white-space:nowrap}
+.bar{display:flex;height:34px;border:1px solid var(--hair);margin:6px 0 4px}
+.bar i{display:block;height:100%;transition:width .2s}
+.bar .t{background:var(--b2)}.bar .a{background:var(--navy)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.key b{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.stmt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:.5px solid var(--hair);align-items:start}
+.stmt input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--navy)}
+.stmt .fb{grid-column:2}
+.sort{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:6px 14px;padding:10px 0;border-bottom:.5px solid var(--hair);align-items:center}
+.sort .fb{grid-column:1/-1}
+select{font-size:16px;font-family:inherit;min-height:44px;padding:0 8px;border:1px solid var(--b2);background:var(--bg);color:var(--ink);border-radius:3px;width:100%}
+textarea{width:100%;min-height:130px;font-size:16px;line-height:1.5;font-family:inherit;padding:10px;border:1px solid var(--b2);background:var(--bg);color:var(--ink);border-radius:3px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.toggle{display:flex;align-items:center;gap:10px;margin:4px 0 10px;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--navy)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr) 120px}.q button{grid-column:1/-1}.sort{grid-template-columns:minmax(0,1fr)}.slider{grid-template-columns:minmax(0,1fr)}.eq math{font-size:1.2em}table{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+<p class="sub">FIN7F2 Corporate Finance &middot; Lecture 12 seminar</p>
+<h1>Initial public offerings: seminar activities</h1>
+<p>Start with the quiz, then work through the three activities.</p>
+<nav class="tabs" role="tablist" aria-label="Seminar tabs">
+<button role="tab" data-tab="quiz" aria-selected="true">Quiz</button><button role="tab" data-tab="a1">1. Setting the offer price</button><button role="tab" data-tab="a2">2. Money left on the table</button><button role="tab" data-tab="a3">3. Long-run returns</button>
+</nav>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" role="tabpanel">
+<h2>Quiz: ten questions on Lecture 12</h2>
+<p>Choose one answer for each question. Your choice locks, and the explanation tells you which slide to revisit. The companies in questions 6 to 9 are fictional.</p>
+<div class="eqbox">
+<h3>Equations you will need</h3>
+<div class="eq"><div class="m"><math display="block"><mtext>Gross</mtext><mo>=</mo><mfrac><mtext>Net</mtext><mrow><mn>1</mn><mo>&minus;</mo><mi>F</mi></mrow></mfrac></math></div><div class="n">(12.1)</div></div>
+<div class="eq"><div class="m"><math display="block"><mi>&pi;</mi><mo>=</mo><mfrac><mtext>Gross</mtext><msub><mi>V</mi><mtext>post</mtext></msub></mfrac></math></div><div class="n">(12.3)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>n</mi><mtext>new</mtext></msub><mo>=</mo><mfrac><mrow><mi>&pi;</mi><msub><mi>n</mi><mtext>existing</mtext></msub></mrow><mrow><mn>1</mn><mo>&minus;</mo><mi>&pi;</mi></mrow></mfrac></math></div><div class="n">(12.4)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>P</mi><mtext>offer</mtext></msub><mo>=</mo><mfrac><mtext>Gross</mtext><msub><mi>n</mi><mtext>new</mtext></msub></mfrac></math></div><div class="n">(12.5)</div></div>
+<div class="eq"><div class="m"><math display="block"><mtext>Money left on the table</mtext><mo>=</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><mo>&minus;</mo><msub><mi>P</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>&times;</mo><mi>N</mi></math></div><div class="n">(12.7)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mtext>BHAR</mtext><mi>i</mi></msub><mo>=</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&minus;</mo><msub><mi>R</mi><mi>b</mi></msub></math></div><div class="n">(12.8)</div></div>
+</div>
+<div id="qz"></div>
+<div class="score"><span id="qscore">Score: 0 of 10</span><button id="qreset">Start again</button></div>
+</section>
+
+<!-- ============ ACTIVITY 1 ============ -->
+<section id="a1" role="tabpanel" hidden>
+<h2>Activity 1. Halvorsen Robotics sets its offer price</h2>
+<div class="facts">
+<p>Halvorsen Robotics Ltd makes warehouse robots. Its banks value the equity at <b>£240m before the IPO</b>, and it has <b>30m shares</b>. It needs <b>£57m after fees</b> to build a second factory. The gross spread is <b>5%</b>.</p>
+<p class="src">Fictional case.</p>
+</div>
+<div class="eq"><div class="m"><math display="block"><mtext>Gross</mtext><mo>=</mo><mfrac><mtext>Net</mtext><mrow><mn>1</mn><mo>&minus;</mo><mi>F</mi></mrow></mfrac></math></div><div class="n">(12.1)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>V</mi><mtext>post</mtext></msub><mo>=</mo><msub><mi>V</mi><mtext>pre</mtext></msub><mo>+</mo><mtext>Gross</mtext><mo stretchy="false">(</mo><mn>1</mn><mo>&minus;</mo><mi>F</mi><mo stretchy="false">)</mo></math></div><div class="n">(12.2)</div></div>
+<div class="eq"><div class="m"><math display="block"><mi>&pi;</mi><mo>=</mo><mfrac><mtext>Gross</mtext><msub><mi>V</mi><mtext>post</mtext></msub></mfrac></math></div><div class="n">(12.3)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>n</mi><mtext>new</mtext></msub><mo>=</mo><mfrac><mrow><mi>&pi;</mi><msub><mi>n</mi><mtext>existing</mtext></msub></mrow><mrow><mn>1</mn><mo>&minus;</mo><mi>&pi;</mi></mrow></mfrac></math></div><div class="n">(12.4)</div></div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>P</mi><mtext>offer</mtext></msub><mo>=</mo><mfrac><mtext>Gross</mtext><msub><mi>n</mi><mtext>new</mtext></msub></mfrac></math></div><div class="n">(12.5)</div></div>
+<div id="q1"></div>
+<div class="btns"><button class="main" data-check="q1">Check answers</button><button class="solbtn" data-sol="s1" hidden>Show solution</button></div>
+<div class="sol" id="s1">
+<p>(a) From (12.1): £57m &divide; (1 &minus; 0.05) = <b>£60m</b>.</p>
+<p>(b) From (12.2): £240m + £60m &times; 0.95 = <b>£297m</b>.</p>
+<p>(c) From (12.3): £60m &divide; £297m = <b>20.20%</b>.</p>
+<p>(d) From (12.4): 0.20202 &times; 30m &divide; (1 &minus; 0.20202) = <b>7.595m</b> shares.</p>
+<p>(e) From (12.5): £60m &divide; 7.595m = <b>£7.90</b>. Check: £297m &divide; (30m + 7.595m) = £7.90.</p>
+<p>The pre-IPO value per share is £240m &divide; 30m = £8.00. The offer price is lower because new investors pay for the 5% spread too: the spread is shared by old and new owners.</p>
+</div>
+<div class="tool">
+<h3>Explore: what does a higher spread do to the offer price?</h3>
+<div class="slider"><label for="p1">Gross spread F</label><input type="range" id="p1" min="0" max="8" step="0.25" value="5"><span class="big" id="p1v">5.00%</span></div>
+<div class="outs" id="o1"></div>
+</div>
+</section>
+
+<!-- ============ ACTIVITY 2 ============ -->
+<section id="a2" role="tabpanel" hidden>
+<h2>Activity 2. Fenwick Foods: how much was left on the table?</h2>
+<div class="facts">
+<p>Fenwick Foods plc sells <b>20m new shares at £12</b> in its IPO. The gross spread is <b>5%</b>. The shares close at <b>£15.60</b> on the first day of trading.</p>
+<p class="src">Fictional case.</p>
+</div>
+<div class="eq"><div class="m"><math display="block"><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>&minus;</mo><msub><mi>P</mi><mn>0</mn></msub></mrow><msub><mi>P</mi><mn>0</mn></msub></mfrac></math></div><div class="n">(12.6)</div></div>
+<div class="eq"><div class="m"><math display="block"><mtext>Money left on the table</mtext><mo>=</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><mo>&minus;</mo><msub><mi>P</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>&times;</mo><mi>N</mi></math></div><div class="n">(12.7)</div></div>
+<div id="q2"></div>
+<div class="btns"><button class="main" data-check="q2">Check answers</button><button class="solbtn" data-sol="s2" hidden>Show solution</button></div>
+<div class="sol" id="s2">
+<p>(a) From (12.6): £15.60 &divide; £12 &minus; 1 = <b>30%</b>.</p>
+<p>(b) From (12.7): (£15.60 &minus; £12) &times; 20m = <b>£72m</b>.</p>
+<p>(c) Fee: 5% &times; £12 &times; 20m = <b>£12m</b>.</p>
+<p>(d) £72m &divide; £12m = <b>6 times</b> the fee.</p>
+<p>(e) The £240m gross could have been raised with £240m &divide; £15.60 = <b>15.385m</b> shares, so the old owners would have kept 4.6m more shares. That is the cost of underpricing to them.</p>
+</div>
+<div class="tool">
+<h3>Explore: change the first-day close</h3>
+<div class="slider"><label for="p2">First-day close P<sub>1</sub></label><input type="range" id="p2" min="10" max="20" step="0.1" value="15.6"><span class="big" id="p2v">£15.60</span></div>
+<div class="outs" id="o2"></div>
+</div>
+<h3>Discussion</h3>
+<p>Ritter's data show US issuers left about 21% of the money they raised on the table in 1980 to 2025 (slide 28). Why do issuers accept this, when they argue hard over a fee that is far smaller? Use the theories on slides 30 to 32.</p>
+</section>
+
+<!-- ============ ACTIVITY 3 ============ -->
+<section id="a3" role="tabpanel" hidden>
+<h2>Activity 3. Ostrava Data three years on</h2>
+<div class="facts">
+<p>Ostrava Data plc was priced at <b>£10</b> in its IPO and closed its first day at <b>£13</b>. Three years later it trades at <b>£14.50</b> and has paid no dividends. A portfolio of similar listed firms returned <b>30%</b> over the three years from the offer date, and also 30% from the first day's close.</p>
+<p class="src">Fictional case.</p>
+</div>
+<p>The three-year buy-and-hold abnormal return is the IPO's return over the three years minus the benchmark's return over the same three years:</p>
+<div class="eq"><div class="m"><math display="block"><msub><mtext>BHAR</mtext><mi>i</mi></msub><mo>=</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&minus;</mo><msub><mi>R</mi><mi>b</mi></msub></math></div><div class="n">(12.8)</div></div>
+<div id="q3"></div>
+<div class="btns"><button class="main" data-check="q3">Check answers</button><button class="solbtn" data-sol="s3" hidden>Show solution</button></div>
+<div class="sol" id="s3">
+<p>(a) From (12.6): £13 &divide; £10 &minus; 1 = <b>30%</b>.</p>
+<p>(b) From the offer price: £14.50 &divide; £10 &minus; 1 = <b>45%</b>.</p>
+<p>(c) From (12.8): 45% &minus; 30% = <b>+15.0</b> percentage points.</p>
+<p>(d) From the first-day close: £14.50 &divide; £13 &minus; 1 = <b>11.5%</b>.</p>
+<p>(e) From (12.8): 11.5% &minus; 30% = <b>&minus;18.5</b> percentage points.</p>
+<p>Investors who received shares at £10 beat similar firms; investors who bought at the first-day close lagged them. Ritter's data show the same pattern on average: from the first-day close, US IPOs lag the market by 20.5 points over three years, but from the offer price by only 3.3 (slide 35).</p>
+</div>
+<div class="tool">
+<h3>Explore: where you start counting</h3>
+<div class="slider"><label for="p3">First-day close</label><input type="range" id="p3" min="10" max="16" step="0.1" value="13"><span class="big" id="p3v">£13.00</span></div>
+<div class="outs" id="o3"></div>
+</div>
+<h3>Discussion</h3>
+<p>Who usually gets shares at the offer price, and who buys at the first-day close? What does this mean for a retail investor who buys a hot IPO on its first day?</p>
+</section>
+
+<footer><p>FIN7F2 Corporate Finance, Lecture 12. The companies in the activities and in quiz questions 6 to 9 are fictional. All calculations follow the lecture's equations.</p></footer>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const f2 = (x) => x.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const f3 = (x) => x.toLocaleString("en-GB", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const pts = (x) => f2(x).replace("-", "−") + " pts";
+const num = (s) => { const v = parseFloat(String(s).replace(/[$£,%m\s]|bn|x/gi, "")); return isNaN(v) ? null : v; };
+const outs = (el, rows) => { $(el).innerHTML = rows.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join(""); };
+
+// numeric questions: [id, label, answer, tolerance, hint]
+const NQ = {
+  q1: [["1a", "(a) Gross proceeds (£m)", 60, 0.01, "Use (12.1): net proceeds divided by (1 &minus; F)."],
+       ["1b", "(b) Value of the firm after the IPO, V<sub>post</sub> (£m)", 297, 0.05, "Use (12.2): the pre-IPO value plus the cash the firm keeps."],
+       ["1c", "(c) Share of the firm new investors must own, &pi; (%)", 20.202, 0.02, "Use (12.3): gross proceeds divided by V<sub>post</sub>."],
+       ["1d", "(d) New shares to issue (millions)", 7.5949, 0.002, "Use (12.4) with 30m existing shares."],
+       ["1e", "(e) Offer price (£)", 7.9, 0.005, "Use (12.5): gross proceeds divided by the new shares."]],
+  q2: [["2a", "(a) First-day return (%)", 30, 0.05, "Use (12.6)."],
+       ["2b", "(b) Money left on the table (£m)", 72, 0.05, "Use (12.7) with N = 20m."],
+       ["2c", "(c) Underwriting fee (£m)", 12, 0.01, "5% of the gross proceeds of £12 &times; 20m."],
+       ["2d", "(d) Money left on the table as a multiple of the fee", 6, 0.01, "Divide (b) by (c)."],
+       ["2e", "(e) Shares needed to raise the same gross proceeds at £15.60 (millions)", 15.3846, 0.002, "Gross proceeds of £240m divided by £15.60."]],
+  q3: [["3a", "(a) First-day return (%)", 30, 0.05, "Use (12.6)."],
+       ["3b", "(b) Three-year return from the offer price (%)", 45, 0.05, "£14.50 divided by £10, minus 1."],
+       ["3c", "(c) Abnormal return from the offer price (percentage points)", 15, 0.05, "Use (12.8): the IPO's three-year return minus 30%."],
+       ["3d", "(d) Three-year return from the first-day close (%)", 11.538, 0.06, "£14.50 divided by £13, minus 1."],
+       ["3e", "(e) Abnormal return from the first-day close (percentage points)", -18.462, 0.06, "Use (12.8). Enter a shortfall as a negative number."]],
+};
+for (const k in NQ) {
+  $(k).innerHTML = NQ[k].map(([id, l]) => `<div class="q"><label for="i${id}">${l}</label><input type="text" inputmode="decimal" id="i${id}" autocomplete="off"><button data-one="${k}|${id}">Check</button><div class="fb" id="f${id}" aria-live="polite"></div></div>`).join("");
+}
+function checkOne(k, id) {
+  const q = NQ[k].find((x) => x[0] === id), v = num($("i" + id).value), fb = $("f" + id);
+  if (v === null) { fb.className = "fb"; fb.textContent = "Enter a number."; return; }
+  const ok = Math.abs(v - q[2]) <= q[3];
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok ? "Correct." : "Not yet. " + q[4];
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.one) { const [k, id] = b.dataset.one.split("|"); checkOne(k, id); if ($("i" + id).value.trim()) revealSol(k); }
+  if (b.dataset.sol) { const s = $(b.dataset.sol), on = s.classList.toggle("on"); b.textContent = on ? "Hide solution" : "Show solution"; }
+  const k = b.dataset.check;
+  if (k && NQ[k] && NQ[k].some((q) => $("i" + q[0]).value.trim())) revealSol(k);
+  if (b.dataset.q !== undefined) answerQuiz(+b.dataset.q, +b.dataset.o);
+  if (k && NQ[k]) NQ[k].forEach((q) => { if ($("i" + q[0]).value.trim()) checkOne(k, q[0]); else { $("f" + q[0]).className = "fb"; $("f" + q[0]).textContent = ""; } });
+});
+
+// ---------- quiz ----------
+const QZ = [
+  {q: "In Airtel Money's London IPO, every share sold was an existing share. What does that mean?",
+   o: ["The company raised new money to invest", "It was a direct listing", "The shares were sold below their value", "It was a secondary offering: the selling shareholder received the money, the company none"], a: 3,
+   e: "In a secondary offering existing owners sell; in a primary offering the firm issues new shares and keeps the cash. Revisit slides 5 and 20."},
+  {q: "Why do founders often list with dual-class shares?",
+   o: ["To sell part of the cash-flow rights while keeping control of the votes", "To pay lower fees to the underwriters", "Because exchanges require it for technology firms", "To guarantee a higher first-day return"], a: 0,
+   e: "The class sold to the public carries fewer votes per share than the insiders' class. SpaceX's public bought Class A shares while Elon Musk kept 82% of the votes. Revisit slide 12."},
+  {q: "In book building, how is the offer price set?",
+   o: ["It is fixed before the roadshow and never changed", "Investors bid in an auction and the price clears the market", "The banks file a price range, collect investors' indications of interest during the roadshow, then set the price", "The exchange sets it at the opening of trading"], a: 2,
+   e: "Anthropic filed a range of $70 to $78 and, after strong demand, priced at $83. A fixed-price offer sets the price before demand is known; an auction lets bids set it. Revisit slide 17."},
+  {q: "In a firm commitment underwriting, who bears the risk that the shares cannot all be sold at the offer price?",
+   o: ["The issuing company", "The stock exchange", "The investors who applied for shares", "The underwriting banks, which buy the whole issue and resell it"], a: 3,
+   e: "In a firm commitment the banks buy the shares from the issuer and resell them, so unsold shares are their loss. In a best-efforts deal the banks only try to sell, and the issuer bears the risk. Revisit slide 15."},
+  {q: "What does a lock-up agreement do?",
+   o: ["Stops insiders such as founders, managers and venture capitalists from selling their shares for a period, usually 180 days", "Stops the company from issuing more shares for three years", "Fixes the offer price until trading starts", "Stops the underwriters from selling short"], a: 0,
+   e: "Insiders agree to wait before selling, so they cannot cash out before outside investors learn more about the firm. Revisit slide 20."},
+  {q: "Corbin Ltd needs £46.5m after a 7% gross spread. Using (12.1), how much must it raise in total?",
+   o: ["£43.2m", "£49.8m", "£50.0m", "£53.5m"], a: 2,
+   e: "£46.5m ÷ (1 − 0.07) = £50.0m. Adding 7% of £46.5m (£49.8m) understates it, because the spread is charged on the gross amount. Revisit slide 23."},
+  {q: "After its IPO, Tamsin Ltd will be worth V<sub>post</sub> = £100m. New investors pay £25m, and there are 6m existing shares. Using (12.3) to (12.5), what is the offer price?",
+   o: ["£4.17", "£10.00", "£12.50", "£16.67"], a: 2,
+   e: "π = 25 ÷ 100 = 25%; n<sub>new</sub> = 0.25 × 6m ÷ 0.75 = 2m; P = £25m ÷ 2m = £12.50. Check: £100m ÷ 8m = £12.50. Revisit slides 24 and 25."},
+  {q: "Larchmont plc sells 15m shares at £8 and they close at £10 on day one. Using (12.7), how much money was left on the table?",
+   o: ["£25m", "£30m", "£120m", "£150m"], a: 1,
+   e: "(£10 − £8) × 15m = £30m, a first-day return of 25%. Revisit slide 27."},
+  {q: "Penhallow plc returned 20% over the three years after its IPO, with dividends reinvested. Similar firms returned 35% over the same three years. Using (12.8), what is Penhallow's buy-and-hold abnormal return?",
+   o: ["+15 percentage points", "−15 percentage points", "+55 percentage points", "−11.1 percentage points"], a: 1,
+   e: "BHAR = 20% − 35% = −15 percentage points: Penhallow lagged similar firms. Revisit slide 34."},
+  {q: "Which statement about a traditional direct listing is correct?",
+   o: ["The banks buy the shares and resell them", "Existing shares start trading without an underwritten offering, and the price is set in the exchange's opening auction", "It raises a large amount of new money", "It must go through a SPAC"], a: 1,
+   e: "Spotify (2018) and Coinbase (2021) listed this way; the exchanges now also allow primary direct listings. Revisit slide 38."},
+];
+let qDone = 0, qRight = 0;
+function renderQuiz() {
+  qDone = 0; qRight = 0;
+  $("qz").innerHTML = QZ.map((x, i) => `<div class="qi" id="qq${i}"><p class="qt">${i + 1}. ${x.q}</p><div class="opts">${x.o.map((o, j) => `<button class="opt" data-q="${i}" data-o="${j}">${String.fromCharCode(65 + j)}. ${o}</button>`).join("")}</div><div class="qe" id="qe${i}" aria-live="polite"></div></div>`).join("");
+  $("qscore").textContent = "Score: 0 of " + QZ.length;
+}
+function answerQuiz(i, j) {
+  const x = QZ[i], box = $("qq" + i);
+  box.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === x.a) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); });
+  const ok = j === x.a; qDone++; if (ok) qRight++;
+  $("qe" + i).innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Correct." : "Not quite. The answer is " + String.fromCharCode(65 + x.a) + "."}</b> ${x.e}`;
+  $("qscore").textContent = `Score: ${qRight} of ${QZ.length}` + (qDone === QZ.length ? " (complete)" : "");
+}
+renderQuiz();
+$("qreset").addEventListener("click", renderQuiz);
+
+// ---------- tabs ----------
+const TABS = ["quiz", "a1", "a2", "a3"];
+function showTab(id, push) {
+  if (!TABS.includes(id)) id = "quiz";
+  TABS.forEach((t) => { $(t).hidden = t !== id; });
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+  if (push) { try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; } }
+  requestAnimationFrame(fitEq);
+}
+document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab, true)));
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+const SOLFOR = { q1: "s1", q2: "s2", q3: "s3" };
+function revealSol(k) { const b = document.querySelector(`[data-sol="${SOLFOR[k]}"]`); if (b) b.hidden = false; }
+
+// Activity 1: V_pre 240, n 30, net 57
+function a1() {
+  const F = +$("p1").value / 100, g = 57 / (1 - F), vp = 240 + 57, pi = g / vp, nn = pi * 30 / (1 - pi), P = g / nn;
+  $("p1v").textContent = f2(F * 100) + "%";
+  outs("o1", [["Gross proceeds (12.1)", "£" + f2(g) + "m"], ["V<sub>post</sub> (12.2)", "£" + f2(vp) + "m"], ["&pi; (12.3)", f2(pi * 100) + "%"], ["New shares (12.4)", f3(nn) + "m"], ["Offer price (12.5)", "£" + f2(P)], ["Spread paid", "£" + f2(g * F) + "m"]]);
+}
+// Activity 2: P0 12, N 20, F 5%
+function a2() {
+  const p1 = +$("p2").value, r = p1 / 12 - 1, m = (p1 - 12) * 20, fee = 0.05 * 240;
+  $("p2v").textContent = "£" + f2(p1);
+  outs("o2", [["First-day return (12.6)", f2(r * 100) + "%"], ["Money left on the table (12.7)", "£" + f2(m) + "m"], ["Fee", "£" + f2(fee) + "m"], ["Multiple of the fee", f2(m / fee) + " times"]]);
+}
+// Activity 3: offer 10, three-year price 14.50, benchmark 30%
+function a3() {
+  const p1 = +$("p3").value, ro = 14.5 / 10 - 1, rc = 14.5 / p1 - 1;
+  $("p3v").textContent = "£" + f2(p1);
+  outs("o3", [["First-day return", f2((p1 / 10 - 1) * 100) + "%"], ["Abnormal return from the offer price (12.8)", pts((ro - 0.3) * 100)], ["Return from the first-day close", f2(rc * 100) + "%"], ["Abnormal return from the first-day close (12.8)", pts((rc - 0.3) * 100)]]);
+}
+
+// fit equations to their box without scrolling
+function fitEq() {
+  document.querySelectorAll(".eq .m").forEach((box) => {
+    const m = box.querySelector("math"); m.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(m).fontSize), guard = 0;
+    while (m.scrollWidth > box.clientWidth && fs > 11 && guard++ < 40) { fs -= 1; m.style.fontSize = fs + "px"; }
+  });
+}
+const roEq = new ResizeObserver(fitEq); roEq.observe(document.body);
+
+$("p1").addEventListener("input", a1); $("p2").addEventListener("input", a2); $("p3").addEventListener("input", a3);
+a1(); a2(); a3(); showTab(location.hash.slice(1), false);
+}
+</script>
+</body>
+</html>
